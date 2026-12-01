@@ -52,7 +52,7 @@ spring.jpa.properties.hibernate.format_sql=true
 ## Como executar
 
 1. Abra o projeto no IntelliJ IDEA.
-2. Inicie o MySQL pelo XAMPP.
+2. Inicie o MySQL pelo XAMPP ou WAMPP.
 3. Execute a aplicação Spring Boot.
 4. Aguarde a inicialização do servidor.
 

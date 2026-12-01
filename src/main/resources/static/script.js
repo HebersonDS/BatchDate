@@ -95,8 +95,6 @@ async function excluirLote(idLote) {
         method: "DELETE"
     });
 
-    console.log(lote.id);
-
     if (resposta.ok) {
         alert("Lote excluído com sucesso!");
         carregarLotes(produtoSelecionado);
@@ -287,8 +285,6 @@ async function carregarAlertas() {
 
 }
 
-carregarProdutos();
-
 function exportarProduto() {
 
     if (produtoSelecionado === null) {
@@ -299,6 +295,9 @@ function exportarProduto() {
     window.location.href = `${API}/produtos/${produtoSelecionado}/exportar`;
 
 }
+
+carregarProdutos();
+
 
 btnCadastrarProduto.addEventListener("click", cadastrarProduto);
 btnCadastrarLote.addEventListener("click", cadastrarLote);

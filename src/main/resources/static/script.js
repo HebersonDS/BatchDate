@@ -70,7 +70,13 @@ async function carregarLotes(idProduto) {
 
         botaoExcluir.textContent = "Excluir";
 
+        item.style.cursor = "pointer";
+
         item.appendChild(botaoExcluir);
+
+        item.addEventListener("click", () => {
+            loteSelecionado = lote.id;
+        });
 
         botaoExcluir.addEventListener("click", () => {
             excluirLote(lote.id);

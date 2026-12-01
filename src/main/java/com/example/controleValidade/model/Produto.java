@@ -28,13 +28,6 @@ public class Produto {
 
     public Produto() {}
 
-    public void adicionarLote(Lote lote){
-        lotes.add(lote);
-        lote.setProduto(this);
-    }
-
-
-
     public Long getId() {
         return id;
     }

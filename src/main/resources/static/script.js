@@ -74,11 +74,11 @@ async function carregarLotes(idProduto) {
 
         item.style.cursor = "pointer";
 
-        item.appendChild(botaoExcluir);
-
         item.addEventListener("click", () => {
             loteSelecionado = lote.id;
         });
+
+        item.appendChild(botaoExcluir);
 
         botaoExcluir.addEventListener("click", () => {
             excluirLote(lote.id);
@@ -94,6 +94,8 @@ async function excluirLote(idLote) {
     const resposta = await fetch(`${API}/lotes/${idLote}`, {
         method: "DELETE"
     });
+
+    console.log(lote.id);
 
     if (resposta.ok) {
         alert("Lote excluído com sucesso!");

@@ -39,31 +39,11 @@ public class LoteService {
         return loteRepository.save(lote);
     }
 
-    public List<Lote> listarLotes(){
-        return loteRepository.findAll();
-    }
-
-    public List<Lote> listarLotesVencidos(){
-        LocalDate hoje = LocalDate.now();
-
-        return loteRepository.findByDataValidadeBefore(hoje);
-    }
-
     public List<Lote> listarLotesProximosDaValidade(){
         LocalDate hoje = LocalDate.now();
         LocalDate vencendo = hoje.plusDays(7);
 
         return loteRepository.findByDataValidadeBetween(hoje,vencendo);
-    }
-
-    public List<Lote> listarLotesProximosDaValidadePorProduto(Long idProduto){
-        LocalDate hoje = LocalDate.now();
-        LocalDate limite = hoje.plusDays(7);
-
-
-        return loteRepository.findByProduto_IdAndDataValidadeBetween(
-                idProduto,hoje,limite
-        );
     }
 
     public List<LoteAlerta> listarAlertasDeValidade(){

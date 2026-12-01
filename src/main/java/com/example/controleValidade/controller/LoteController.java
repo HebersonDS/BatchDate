@@ -22,26 +22,6 @@ public class LoteController {
         return loteService.cadastrarLote(lote, idProduto);
     }
 
-    @GetMapping
-    public List<Lote> listarLote(){
-        return loteService.listarLotes();
-    }
-
-    @GetMapping("/vencidos")
-    public List<Lote> listarLotesVencidos(){
-        return loteService.listarLotesVencidos();
-    }
-
-    @GetMapping("/proximosvenc")
-    public List<Lote> listarLotesProximosDeVencer(){
-        return loteService.listarLotesProximosDaValidade();
-    }
-
-    @GetMapping("/proximos-validade/{idProduto}")
-    public List<Lote> listarLotesPorProdutoProximosDeVencer(@PathVariable Long idProduto){
-        return loteService.listarLotesProximosDaValidadePorProduto(idProduto);
-    }
-
     @GetMapping("/alertas-validade")
     public List<LoteAlerta> listarAlertas(){
         return loteService.listarAlertasDeValidade();

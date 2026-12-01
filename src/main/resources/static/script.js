@@ -2,6 +2,8 @@ const nomeProduto = document.getElementById("nomeProduto");
 const categoriaProduto = document.getElementById("categoriaProduto");
 const btnCadastrarProduto = document.getElementById("btnCadastrarProduto");
 const listaLotes = document.getElementById("listaLotes");
+const btnEditarProduto = document.getElementById("btnEditarProduto");
+const btnExcluirProduto = document.getElementById("btnExcluirProduto");
 let produtoSelecionado = null;
 
 const codigoLote = document.getElementById("codigoLote");
@@ -131,6 +133,61 @@ async function cadastrarProduto() {
     }
 }
 
+async function editarProduto() {
+    if (produtoSelecionado === null) {
+        alert("Selecione um produto primeiro!");
+        return;
+    }
+
+    const nome = prompt("Digite o novo nome do produto:");
+    if (nome === null) return;
+
+    const categoria = prompt("Digite a nova categoria:");
+    if (categoria === null) return;
+
+    const resposta = await fetch(`${API}/produtos/${produtoSelecionado}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            nome: nome,
+            categoria: categoria
+        })
+    });
+
+    if (resposta.ok) {
+        alert("Produto atualizado com sucesso!");
+        carregarProdutos();
+    } else {
+        const erro = await resposta.json();
+        alert(erro.erro);
+    }
+}
+
+async function excluirProduto() {
+    if (produtoSelecionado === null) {
+        alert("Selecione um produto primeiro!");
+        return;
+    }
+
+    const resposta = await fetch(`${API}/produtos/${produtoSelecionado}`, {
+        method: "DELETE"
+    });
+
+    if (resposta.ok) {
+        alert("Produto excluído com sucesso!");
+
+        produtoSelecionado = null;
+        listaLotes.innerHTML = "";
+
+        carregarProdutos();
+    } else {
+        const erro = await resposta.json();
+        alert(erro.erro);
+    }
+}
+
 async function cadastrarLote() {
 
     if (produtoSelecionado === null) {
@@ -246,3 +303,5 @@ btnCadastrarLote.addEventListener("click", cadastrarLote);
 btnRegistrarEntrada.addEventListener("click", registrarEntrada);
 btnAlertas.addEventListener("click", carregarAlertas);
 btnExportar.addEventListener("click", exportarProduto);
+btnEditarProduto.addEventListener("click", editarProduto);
+btnExcluirProduto.addEventListener("click", excluirProduto);

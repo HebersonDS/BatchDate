@@ -11,6 +11,7 @@ O objetivo é facilitar a identificação de produtos próximos do vencimento, a
 - Java 21
 - Spring Boot
 - Spring Data JPA
+- Hibernate
 - MySQL
 - HTML
 - CSS
@@ -20,19 +21,20 @@ O objetivo é facilitar a identificação de produtos próximos do vencimento, a
 ## Funcionalidades
 
 - Cadastro e listagem de produtos.
-- Cadastro e consulta de lotes.
+- Edição e exclusão de produtos.
+- Cadastro e consulta de lotes por produto.
+- Exclusão de lotes.
 - Associação de lotes aos produtos.
-- Registro de entrada de mercadorias, atualizando a quantidade do lote.
-- Consulta de lotes vencidos e próximos do vencimento.
-- Alertas de validade com nome do produto, código do lote, quantidade e data de validade.
-- Exportação dos dados de um produto e seus lotes em JSON.
+- Registro de entrada de mercadorias, somando a quantidade recebida ao lote existente.
+- Alertas de lotes próximos do vencimento, com nome do produto, categoria, código do lote, quantidade e data de validade.
+- Exportação dos dados de um produto e seus lotes em arquivo JSON.
 - Validação de dados e tratamento de erros.
 
 ## Configuração do banco de dados
 
 O projeto utiliza MySQL.
 
-1. Inicie o MySQL pelo XAMPP.
+1. Inicie o MySQL pelo XAMPP ou WAMP.
 2. Crie um banco de dados chamado `controle_validade`.
 3. Confira as configurações no arquivo `application.properties`.
 
@@ -52,21 +54,20 @@ spring.jpa.properties.hibernate.format_sql=true
 ## Como executar
 
 1. Abra o projeto no IntelliJ IDEA.
-2. Inicie o MySQL pelo XAMPP ou WAMPP.
+2. Inicie o MySQL pelo XAMPP ou WAMP.
 3. Execute a aplicação Spring Boot.
 4. Aguarde a inicialização do servidor.
-
-Acesse o sistema pelo navegador:
+5. Acesse o sistema pelo navegador:
 
 `http://localhost:8080`
 
 ## Estrutura do projeto
 
 - `controller`: recebe as requisições HTTP.
-- `service`: contém as regras de negócio.
+- `service`: contém as regras de negócio e validações.
 - `repository`: realiza o acesso ao banco de dados.
 - `model`: contém as entidades Produto e Lote.
-- `dto`: contém objetos utilizados para transferência de dados.
+- `dto`: organiza os dados utilizados nos alertas e na exportação.
 - `exception`: realiza o tratamento de erros.
 - `static`: contém os arquivos HTML, CSS e JavaScript da interface.
 
